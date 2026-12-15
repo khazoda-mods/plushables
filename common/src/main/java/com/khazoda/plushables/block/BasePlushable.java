@@ -73,7 +73,7 @@ public abstract class BasePlushable extends Block implements SimpleWaterloggedBl
   }
 
   public BasePlushable(Properties settings, TooltipData tooltipData, InteractionEffectData effectData) {
-    super(settings.lightLevel((blockState) -> effectData.lightLevel()).bounceRestitution(0.4F));
+    super(settings.lightLevel((blockState) -> effectData.lightLevel()).bounceRestitution(0.33F));
     this.effectData = effectData;
     this.tooltipData = tooltipData;
     registerDefaultState(this.stateDefinition.any().setValue(ON_COOLDOWN, false).setValue(ATTACHMENT, Direction.UP).setValue(ROTATION, 0).setValue(WATERLOGGED, false));
