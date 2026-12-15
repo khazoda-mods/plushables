@@ -14,7 +14,7 @@ java {
 }
 
 repositories {
-    /* always temporarily comment out next line if building jars */
+    /* temporarily comment out mavenLocal() when building release JARs. */
     mavenLocal()
     mavenCentral()
     exclusiveContent {
@@ -37,15 +37,11 @@ repositories {
 }
 
 sourcesJar {
-    from(rootProject.file('LICENSE')) {
-        rename { "${it}_${mod_name}" }
-    }
+    from(rootProject.files('LICENSE.md', 'CODE_LICENSE.md', 'ASSETS_LICENSE.md'))
 }
 
 jar {
-    from(rootProject.file('LICENSE')) {
-        rename { "${it}_${mod_name}" }
-    }
+    from(rootProject.files('LICENSE.md', 'CODE_LICENSE.md', 'ASSETS_LICENSE.md'))
 
     manifest {
         attributes([
